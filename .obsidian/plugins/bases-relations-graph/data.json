@@ -1,0 +1,176 @@
+{
+  "modifiers": {
+    "select": "Shift",
+    "peek": "Mod",
+    "ropeDrag": "Mod",
+    "treeSingleDrag": "Mod"
+  },
+  "hotkeys": {
+    "fit": [],
+    "freeze": [],
+    "reheat": [],
+    "selectAll": [
+      {
+        "modifiers": [
+          "Mod"
+        ],
+        "key": "a"
+      }
+    ],
+    "clearSelection": [
+      {
+        "modifiers": [],
+        "key": "Escape"
+      }
+    ],
+    "undo": [
+      {
+        "modifiers": [
+          "Mod"
+        ],
+        "key": "z"
+      }
+    ],
+    "redo": [
+      {
+        "modifiers": [
+          "Mod",
+          "Shift"
+        ],
+        "key": "z"
+      },
+      {
+        "modifiers": [
+          "Mod"
+        ],
+        "key": "y"
+      }
+    ],
+    "pickRoot": [],
+    "resetTree": []
+  },
+  "positions": {
+    "generated/architecture/service-connectivity.base::Service connectivity": {
+      "generated/architecture/nodes/Client application.md": [
+        -190.1,
+        -145,
+        0
+      ],
+      "generated/concepts/connector.md": [
+        152.6,
+        -110,
+        0
+      ],
+      "generated/concepts/inter-site-link.md": [
+        181.2,
+        106.8,
+        0
+      ],
+      "generated/concepts/listener.md": [
+        -73.4,
+        -101.7,
+        0
+      ],
+      "generated/concepts/routing-key.md": [
+        35.2,
+        -126.9,
+        0
+      ],
+      "human/skupper-docs/input/refdog/concepts/site.md": [
+        -228.2,
+        110.7,
+        0
+      ],
+      "generated/architecture/nodes/Skupper router.md": [
+        -21.5,
+        106.6,
+        0
+      ],
+      "human/skupper-docs/input/refdog/concepts/workload.md": [
+        235.4,
+        -134.4,
+        0
+      ]
+    },
+    "generated/architecture/kubernetes-reconciliation.base::Kubernetes reconciliation": {
+      "generated/concepts/connector.md": [
+        -74.3,
+        184.4,
+        0
+      ],
+      "generated/concepts/kube-adaptor.md": [
+        154.4,
+        -139.9,
+        0
+      ],
+      "generated/concepts/listener.md": [
+        -18.8,
+        187.3,
+        0
+      ],
+      "generated/architecture/nodes/Router ConfigMap.md": [
+        -25.8,
+        -129,
+        0
+      ],
+      "generated/concepts/router-bindings.md": [
+        53.6,
+        31.3,
+        0
+      ],
+      "human/skupper-docs/input/refdog/concepts/site.md": [
+        -136.8,
+        -164.5,
+        0
+      ],
+      "generated/concepts/site-controller.md": [
+        -131.4,
+        21.5,
+        0
+      ],
+      "generated/architecture/nodes/Skupper router.md": [
+        144.7,
+        46.9,
+        0
+      ]
+    },
+    "generated/architecture/site-linking-security.base::Site linking and security": {
+      "generated/concepts/access-grants-and-tokens.md": [
+        68.7,
+        -161.1,
+        0
+      ],
+      "generated/concepts/certificate-manager.md": [
+        109.8,
+        -82.5,
+        0
+      ],
+      "generated/concepts/inter-site-link.md": [
+        -101.5,
+        -86.3,
+        0
+      ],
+      "generated/architecture/nodes/RouterAccess.md": [
+        -158.7,
+        8,
+        0
+      ],
+      "generated/concepts/secured-access.md": [
+        -49.1,
+        156.6,
+        0
+      ],
+      "human/skupper-docs/input/refdog/concepts/site.md": [
+        23.6,
+        52.5,
+        0
+      ],
+      "generated/architecture/nodes/Skupper router.md": [
+        129.7,
+        102.3,
+        0
+      ]
+    }
+  },
+  "treeStates": {}
+}

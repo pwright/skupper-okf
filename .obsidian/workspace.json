@@ -1,0 +1,224 @@
+{
+  "main": {
+    "id": "452e13fb4311e2fe",
+    "type": "split",
+    "children": [
+      {
+        "id": "0a296f57091f5b14",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6065531ef5df1ef1",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "generated/architecture/service-connectivity.base",
+                "viewName": "Service connectivity"
+              },
+              "icon": "git-fork",
+              "title": "service-connectivity"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "fdf407e4297c8458",
+    "type": "split",
+    "children": [
+      {
+        "id": "f9e0cc891b858ad5",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "920a04a37531a160",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "facd9292f3f37e96",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "2c822b78e8b74108",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "e1a23b081be4092b",
+    "type": "split",
+    "children": [
+      {
+        "id": "1aee781ce1d1c3b4",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d409b6caf9a0d9a9",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "24b170a930132be0",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "e74be3681545e5c0",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "1ee0f83e76a3583f",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "b50e668a7e399d12",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "6065531ef5df1ef1",
+  "lastOpenFiles": [
+    "generated/concepts/routing-key.md",
+    "generated/architecture/service-connectivity.base",
+    "generated/architecture/index.md",
+    "human/skupper-docs/input/refdog/concepts/site.md",
+    "generated/architecture/legacy-modernization.md",
+    "generated/architecture/site-linking-security.base",
+    "generated/concepts/inter-site-link.md",
+    "generated/architecture/kubernetes-reconciliation.base",
+    "generated/architecture/README.md",
+    "generated/architecture/relations/site-linking-security/site-configures-router-access.md",
+    "generated/architecture/relations/site-linking-security/secured-access-exposes-router.md",
+    "generated/architecture/relations/site-linking-security/router-access-translates-to-secured-access.md",
+    "generated/architecture/relations/site-linking-security/inter-site-link-joins-sites.md",
+    "generated/architecture/relations/site-linking-security/grant-redemption-creates-link.md",
+    "generated/architecture/relations/site-linking-security/certificates-secure-router.md",
+    "generated/architecture/relations/service-connectivity/site-has-router.md",
+    "generated/architecture/relations/service-connectivity/router-uses-inter-site-link.md",
+    "generated/architecture/relations/service-connectivity/router-serves-listener.md",
+    "generated/architecture/relations/service-connectivity/router-forwards-to-connector.md",
+    "generated/architecture/relations/service-connectivity/endpoints-use-routing-key.md",
+    "generated/architecture/relations/service-connectivity/connector-targets-workload.md",
+    "generated/architecture/relations/service-connectivity/client-uses-listener.md",
+    "generated/architecture/relations/kubernetes-reconciliation/controller-writes-config.md",
+    "generated/architecture/relations/kubernetes-reconciliation/controller-watches-resources.md",
+    "generated/architecture/relations/kubernetes-reconciliation/controller-manages-bindings.md",
+    "generated/architecture/relations/kubernetes-reconciliation/bindings-translate-endpoints.md",
+    "generated/architecture/relations/kubernetes-reconciliation/bindings-populate-config.md",
+    "generated/architecture/relations/kubernetes-reconciliation/adaptor-watches-config.md",
+    "generated/architecture/relations/kubernetes-reconciliation/adaptor-syncs-router.md",
+    "generated/architecture/relations/site-linking-security",
+    "generated/architecture/relations/service-connectivity",
+    "generated/architecture/relations/kubernetes-reconciliation",
+    "generated/architecture/relations",
+    "generated/architecture/nodes"
+  ]
+}

@@ -1,0 +1,73 @@
+filters:
+  and:
+    - file.ext == "md"
+    - or:
+        - file.path == "generated/architecture/nodes/Client application.md"
+        - file.path == "generated/concepts/listener.md"
+        - file.path == "generated/concepts/routing-key.md"
+        - file.path == "generated/concepts/connector.md"
+        - file.path == "human/skupper-docs/input/refdog/concepts/workload.md"
+        - file.path == "generated/architecture/nodes/Skupper router.md"
+        - file.path == "generated/concepts/inter-site-link.md"
+        - file.path == "human/skupper-docs/input/refdog/concepts/site.md"
+        - and:
+            - file.inFolder("generated/architecture/relations")
+            - note.architecture_scope == "service-connectivity"
+formulas:
+  caption: if(note.title, note.title, file.basename)
+views:
+  - type: bases-relations-graph
+    name: Service connectivity
+    order:
+      - file.name
+    layout: frozen
+    linkDistance: 190
+    showLegend: true
+    nodes:
+      - id: entities
+        name: Architecture concepts
+        enabled: true
+        shape: circle
+        color: rgba(82, 145, 210, 1)
+        sizeProperty: "@fixed"
+        sizeValue: 12
+        label:
+          type: property
+          property: formula.caption
+        labelSize: 13
+        show: show
+      - id: runtime
+        name: Runtime
+        enabled: true
+        condition:
+          or:
+            - file.path == "generated/architecture/nodes/Skupper router.md"
+        color: rgba(82, 172, 100, 1)
+        shape: circle
+      - id: relations
+        name: Relations are edges
+        enabled: true
+        condition:
+          and:
+            - note.type == "ArchitectureRelation"
+        show: hide
+    edges:
+      - id: assertions
+        name: Architectural relations
+        enabled: true
+        condition:
+          and:
+            - note.type == "ArchitectureRelation"
+        source: note.subjects
+        target: note.objects
+        arrowToSource: false
+        arrowToTarget: true
+        color: rgba(225, 145, 65, 0.9)
+        widthProperty: "@fixed"
+        widthValue: 1.5
+        label:
+          type: property
+          property: note.relations
+        labelMode: tilted
+        labelPosition: 50
+        labelSize: 11
