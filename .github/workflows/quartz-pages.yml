@@ -55,6 +55,9 @@ jobs:
             rm -f "quartz/public/generated/${rel%.html}"
           done
 
+      - name: Copy skupper.cc.json.gz to pages root
+        run: cp skupper.cc.json.gz quartz/public/skupper.cc.json.gz
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: quartz/public
