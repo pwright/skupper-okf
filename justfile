@@ -4,6 +4,8 @@ blockscape_base_url := "https://pwright.github.io/skupper-okf/"
 blockscape_raw_base_url := "https://raw.githubusercontent.com/pwright/skupper-okf/refs/heads/main/"
 blockscape_app_base_url := "https://pwright.github.io/blockscape/"
 
+gt_dir := env_var_or_default("GT_DIR", env_var("HOME") + "/Downloads/GlamorousToolkit-Linux-x86_64-v1.1.723")
+
 # List available commands
 _default:
     just --list
@@ -162,6 +164,22 @@ show-expected-layout:
 tree:
     find . -maxdepth 3 -type d -print | sort
 
+# Build and run the Go extractor to produce generated/skupper/model.json
+extract:
+    cd tools/skupper-extractor && go run . --source ../../human/skupper --out ../../generated/skupper/model.json --curated ../../.scratch/skupper-okf-phase1/assets/gt-prototype/model-seed.json
+
+# Validate generated/skupper/model.json structure
+validate:
+    python3 tools/validate-model.py generated/skupper/model.json
+
 # Print the base URL used for Blockscape external links
 blockscape-base-url:
     @echo {{blockscape_base_url}}
+
+# Register the Skupper OKF Lepiter database with GT (one-time setup per developer; restart GT after)
+register-gt:
+    {{gt_dir}}/bin/GlamorousToolkit-cli {{gt_dir}}/GlamorousToolkit.image {{justfile_directory()}}/.scratch/skupper-okf-phase1/assets/gt-prototype/register-db.st
+
+# Open Glamorous Toolkit UI (run `just register-gt` once first)
+open-gt:
+    {{gt_dir}}/bin/GlamorousToolkit

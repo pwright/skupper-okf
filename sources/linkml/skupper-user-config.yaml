@@ -74,6 +74,24 @@ enums:
           keys according to their assigned weights. Keys with higher weights
           receive a larger share of traffic.
 
+  ExtractionMethod:
+    description: >-
+      How an analysis-layer entity was produced. Distinguishes machine-extracted
+      facts from inferred relationships and human-curated editorial entries.
+    permissible_values:
+      extracted:
+        description: >-
+          Found directly in source code (struct definition, function signature,
+          or other explicit declaration).
+      inferred:
+        description: >-
+          Deduced from call graph traversal, type relationships, or other
+          indirect analysis. Not explicitly named at the source location.
+      curated:
+        description: >-
+          Written by a human analyst. Applies to Intents and top-level
+          Capabilities that have no direct counterpart in the source code.
+
 classes:
 
   SkupperNetwork:
@@ -375,3 +393,275 @@ classes:
         description: >-
           Name of a TLS credential (Secret or Certificate resource) used to
           secure the inter-site link.
+
+  Provenance:
+    description: >-
+      Source location and extraction metadata for an analysis-layer entity.
+      Records where the entity was found and how it was produced so that
+      findings can be traced back to the Skupper source code.
+    attributes:
+      repository:
+        description: >-
+          Name of the source repository (e.g. "skupper").
+        required: true
+      git_commit:
+        description: >-
+          Git commit SHA at which the entity was extracted. Optional; omitted
+          for curated entities that are not tied to a specific revision.
+      file_path:
+        description: >-
+          Repo-relative path of the source file containing this entity
+          (e.g. "internal/site/connector.go").
+        required: true
+      source_line:
+        description: >-
+          1-indexed line number within file_path where the entity is declared
+          or first observed. Optional.
+        range: integer
+      extraction_method:
+        description: >-
+          How this entity was produced: extracted from source, inferred from
+          relationships, or curated by a human analyst.
+        range: ExtractionMethod
+        required: true
+
+  SkupperModel:
+    description: >-
+      Root container for the Skupper analysis model. Holds all analysis-layer
+      entities extracted or curated from the Skupper source tree. Serialised
+      to generated/skupper/model.json by the skupper-extractor tool.
+    attributes:
+      schema_version:
+        description: >-
+          Semantic version of the analysis schema used to produce this model
+          (e.g. "0.1.0"). Allows consumers to detect incompatible formats.
+      intents:
+        description: >-
+          User-level intents: what an operator wants to achieve with Skupper.
+          Authored by a human analyst; not extracted from code.
+        range: Intent
+        multivalued: true
+        inlined_as_list: true
+      capabilities:
+        description: >-
+          Technical capabilities that satisfy one or more intents. Bridge
+          between user intent and the Go implementation.
+        range: Capability
+        multivalued: true
+        inlined_as_list: true
+      resources:
+        description: >-
+          Go types (CRD types, structs) that realise capabilities. Extracted
+          from the Skupper source; represent types, not runtime instances.
+        range: Resource
+        multivalued: true
+        inlined_as_list: true
+      implementation_mechanisms:
+        description: >-
+          Platform-specific implementation paths. Each mechanism is a
+          platform-tagged entry point into the Go call graph that fulfils
+          a capability.
+        range: ImplementationMechanism
+        multivalued: true
+        inlined_as_list: true
+      functions:
+        description: >-
+          Go functions that appear in the traceability chain. Extracted from
+          the source packages listed in the extractor configuration.
+        range: Function
+        multivalued: true
+        inlined_as_list: true
+      configuration_entities:
+        description: >-
+          Configuration structs produced or consumed by implementation
+          mechanisms (e.g. TcpEndpoint, BridgeConfig, RouterConfig).
+        range: ConfigurationEntity
+        multivalued: true
+        inlined_as_list: true
+
+  Intent:
+    description: >-
+      A user-level goal that an operator wants to achieve with Skupper
+      (e.g. "connect a workload to a remote service via a routing key").
+      Intents are curated, not extracted from code. Each intent is satisfied
+      by one or more Capabilities.
+    attributes:
+      id:
+        description: >-
+          Stable identifier for this intent (e.g. "intent:connector-to-listener").
+        identifier: true
+        required: true
+      name:
+        description: >-
+          Short human-readable name.
+        required: true
+      description:
+        description: >-
+          Longer explanation of what the operator is trying to achieve.
+      satisfied_by:
+        description: >-
+          The capabilities that together satisfy this intent.
+        range: Capability
+        multivalued: true
+        inlined_as_list: true
+      provenance:
+        description: >-
+          Source and authorship metadata. Optional for curated intents that
+          are not tied to a specific source file.
+        range: Provenance
+
+  Capability:
+    description: >-
+      A technical capability that satisfies one or more intents. Bridges the
+      user-facing intent to the concrete Go types and functions that implement
+      it. Each capability is realised by one or more Resources and implemented
+      by one or more ImplementationMechanisms.
+    attributes:
+      id:
+        description: >-
+          Stable identifier for this capability (e.g. "cap:tcp-service-binding").
+        identifier: true
+        required: true
+      name:
+        description: >-
+          Short human-readable name.
+        required: true
+      description:
+        description: >-
+          Explanation of what this capability does technically.
+      realized_by:
+        description: >-
+          The Go types (Resources) that model this capability at the API level.
+        range: Resource
+        multivalued: true
+        inlined_as_list: true
+      implemented_by:
+        description: >-
+          The platform-specific implementation paths (ImplementationMechanisms)
+          that execute this capability at runtime.
+        range: ImplementationMechanism
+        multivalued: true
+        inlined_as_list: true
+      provenance:
+        description: >-
+          Source and authorship metadata. Optional for curated capabilities.
+        range: Provenance
+
+  Resource:
+    description: >-
+      A Go type in the Skupper source that realises a capability at the API
+      level. Represents a type declaration (CRD type, struct, or interface),
+      not a runtime instance.
+    attributes:
+      id:
+        description: >-
+          Stable identifier (e.g. "resource:connector").
+        identifier: true
+        required: true
+      name:
+        description: >-
+          Name of the Go type (e.g. "Connector").
+        required: true
+      kind:
+        description: >-
+          Category of Go type: "crd" for a Kubernetes custom resource type,
+          "struct" for a plain Go struct, "interface" for a Go interface.
+      description:
+        description: >-
+          Brief description of the type's role in the traceability chain.
+      provenance:
+        description: >-
+          Source location where this type is declared.
+        range: Provenance
+        required: true
+
+  ImplementationMechanism:
+    description: >-
+      A platform-specific implementation path that fulfils a capability at
+      runtime. Identified by a platform tag and a single entry-point Function
+      at the top of the relevant call chain.
+    attributes:
+      id:
+        description: >-
+          Stable identifier (e.g. "mech:kube-bridge-config").
+        identifier: true
+        required: true
+      name:
+        description: >-
+          Human-readable name (e.g. "UpdateBridgeConfigForConnector (kube)").
+        required: true
+      platform:
+        description: >-
+          The runtime platform this mechanism applies to.
+        range: Platform
+      entry_point:
+        description: >-
+          The top-level Go function that is the entry point for this mechanism's
+          call chain.
+        range: Function
+      produces_config:
+        description: >-
+          The configuration entities that this mechanism writes or mutates at
+          runtime. Completes the traceability chain to the router configuration
+          layer.
+        range: ConfigurationEntity
+        multivalued: true
+        inlined_as_list: true
+      provenance:
+        description: >-
+          Source location of the entry-point function.
+        range: Provenance
+        required: true
+
+  Function:
+    description: >-
+      A Go function that appears in the traceability chain between a capability
+      and a configuration entity. Extracted from the target packages by the
+      skupper-extractor tool.
+    attributes:
+      id:
+        description: >-
+          Stable identifier (e.g. "func:update-bridge-config-connector").
+        identifier: true
+        required: true
+      name:
+        description: >-
+          Unqualified Go function name (e.g. "UpdateBridgeConfigForConnector").
+        required: true
+      package:
+        description: >-
+          Full Go import path of the package containing this function.
+      signature:
+        description: >-
+          Full Go function signature as it appears in source, including
+          receiver, parameters, and return types.
+      provenance:
+        description: >-
+          Source location where this function is declared.
+        range: Provenance
+        required: true
+
+  ConfigurationEntity:
+    description: >-
+      A configuration struct produced or consumed by an ImplementationMechanism.
+      Represents the concrete data written to the router or file system to
+      realise a capability (e.g. TcpEndpoint in BridgeConfig, RouterConfig
+      written as skrouterd.json).
+    attributes:
+      id:
+        description: >-
+          Stable identifier (e.g. "config:tcp-endpoint").
+        identifier: true
+        required: true
+      name:
+        description: >-
+          Name of the Go struct (e.g. "TcpEndpoint").
+        required: true
+      description:
+        description: >-
+          Brief description of what this configuration entity controls.
+      provenance:
+        description: >-
+          Source location where this struct is declared.
+        range: Provenance
+        required: true

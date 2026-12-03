@@ -1,0 +1,183 @@
+{
+  "schema_version": "0.1.0",
+  "intents": [
+    {
+      "id": "intent:connector-to-listener",
+      "name": "Connect workload to remote service via Skupper",
+      "description": "A Connector on this site binds a local port to a Listener on a remote site, routing TCP traffic across the Skupper network.",
+      "satisfied_by": ["cap:tcp-service-binding"]
+    },
+    {
+      "id": "intent:deploy-site",
+      "name": "Deploy and initialize a Skupper site",
+      "description": "An operator provisions a Skupper site in a namespace or on a host, establishing the router and enabling cross-site connectivity.",
+      "satisfied_by": ["cap:site-initialization"]
+    },
+    {
+      "id": "intent:link-sites",
+      "name": "Link two Skupper sites for cross-site connectivity",
+      "description": "An operator creates a secure inter-site link so that services on one site can reach services on another site via the Skupper network.",
+      "satisfied_by": ["cap:inter-site-link"]
+    },
+    {
+      "id": "intent:control-router-access",
+      "name": "Control how the Skupper router accepts incoming connections",
+      "description": "An operator configures which protocols and ports the Skupper router exposes for incoming inter-site links.",
+      "satisfied_by": ["cap:router-access-management"]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "cap:tcp-service-binding",
+      "name": "TCP service binding",
+      "description": "Binds a local TCP port to a remote listener via the Skupper router bridge configuration.",
+      "realized_by": ["resource:connector", "resource:listener"],
+      "implemented_by": ["mech:check-connector", "mech:check-listener", "mech:fs-config-render"]
+    },
+    {
+      "id": "cap:site-initialization",
+      "name": "Site initialization",
+      "description": "Provisions the Skupper router, service account, and baseline configuration for a site.",
+      "realized_by": ["resource:site", "resource:site-spec"],
+      "implemented_by": ["mech:kube-site-reconcile", "mech:fs-config-render"]
+    },
+    {
+      "id": "cap:inter-site-link",
+      "name": "Inter-site link establishment",
+      "description": "Creates a secure authenticated link between two Skupper sites using AccessGrant/AccessToken exchange and Link reconciliation.",
+      "realized_by": ["resource:link", "resource:link-spec", "resource:access-grant", "resource:access-token"],
+      "implemented_by": ["mech:check-link", "mech:fs-config-render"]
+    },
+    {
+      "id": "cap:router-access-management",
+      "name": "Router access management",
+      "description": "Configures the protocols and ports on which the Skupper router accepts incoming inter-site link connections.",
+      "realized_by": ["resource:router-access", "resource:router-access-spec"],
+      "implemented_by": ["mech:check-router-access", "mech:fs-config-render"]
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource:connector",
+      "name": "Connector",
+      "kind": "crd",
+      "description": "skupper.io/v2alpha1 Connector custom resource type",
+      "provenance": {
+        "repository": "skupper",
+        "file_path": "pkg/apis/skupper/v2alpha1/types.go",
+        "extraction_method": "extracted"
+      }
+    },
+    {
+      "id": "resource:listener",
+      "name": "Listener",
+      "kind": "crd",
+      "description": "skupper.io/v2alpha1 Listener custom resource type",
+      "provenance": {
+        "repository": "skupper",
+        "file_path": "pkg/apis/skupper/v2alpha1/types.go",
+        "extraction_method": "extracted"
+      }
+    },
+    {
+      "id": "resource:bindings",
+      "name": "Bindings",
+      "kind": "struct",
+      "description": "Shared mechanism that maps Connectors and Listeners to bridge configuration",
+      "provenance": {
+        "repository": "skupper",
+        "file_path": "internal/site/bindings.go",
+        "source_line": 74,
+        "extraction_method": "extracted"
+      }
+    }
+  ],
+  "implementation_mechanisms": [
+    {
+      "id": "mech:kube-bridge-config",
+      "name": "UpdateBridgeConfigForConnector (kube)",
+      "platform": "kubernetes",
+      "entry_point": "func:update-bridge-config-connector",
+      "produces_config": ["config:tcp-endpoint"],
+      "provenance": {
+        "repository": "skupper",
+        "file_path": "internal/kube/site/site.go",
+        "source_line": 1083,
+        "extraction_method": "extracted"
+      }
+    },
+    {
+      "id": "mech:nonkube-bridge-config",
+      "name": "FileSystemConfigurationRenderer.Render (non-kube)",
+      "platform": "podman",
+      "entry_point": "func:fs-config-render",
+      "produces_config": ["config:router-config"],
+      "provenance": {
+        "repository": "skupper",
+        "file_path": "internal/nonkube/common/fs_config_renderer.go",
+        "source_line": 72,
+        "extraction_method": "extracted"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "id": "func:update-bridge-config-connector",
+      "name": "UpdateBridgeConfigForConnector",
+      "package": "github.com/skupperproject/skupper/internal/site",
+      "signature": "func UpdateBridgeConfigForConnector(siteId string, connector *skupperv2alpha1.Connector, config *qdr.BridgeConfig)",
+      "provenance": {
+        "repository": "skupper",
+        "file_path": "internal/site/connector.go",
+        "source_line": 1,
+        "extraction_method": "extracted"
+      }
+    },
+    {
+      "id": "func:update-bridge-config-listener",
+      "name": "UpdateBridgeConfigForListener",
+      "package": "github.com/skupperproject/skupper/internal/site",
+      "signature": "func UpdateBridgeConfigForListener(siteId string, listener *skupperv2alpha1.Listener, config *qdr.BridgeConfig)",
+      "provenance": {
+        "repository": "skupper",
+        "file_path": "internal/site/listener.go",
+        "source_line": 10,
+        "extraction_method": "extracted"
+      }
+    },
+    {
+      "id": "func:fs-config-render",
+      "name": "Render",
+      "package": "github.com/skupperproject/skupper/internal/nonkube/common",
+      "signature": "func (c *FileSystemConfigurationRenderer) Render(siteState *api.SiteState) error",
+      "provenance": {
+        "repository": "skupper",
+        "file_path": "internal/nonkube/common/fs_config_renderer.go",
+        "source_line": 72,
+        "extraction_method": "extracted"
+      }
+    }
+  ],
+  "configuration_entities": [
+    {
+      "id": "config:tcp-endpoint",
+      "name": "TcpEndpoint",
+      "description": "QDR bridge configuration entity for TCP connector/listener routing",
+      "provenance": {
+        "repository": "skupper",
+        "file_path": "internal/qdr/qdr.go",
+        "extraction_method": "extracted"
+      }
+    },
+    {
+      "id": "config:router-config",
+      "name": "RouterConfig",
+      "description": "Full router configuration written as skrouterd.json for non-kube sites",
+      "provenance": {
+        "repository": "skupper",
+        "file_path": "internal/qdr/qdr.go",
+        "extraction_method": "extracted"
+      }
+    }
+  ]
+}

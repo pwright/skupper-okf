@@ -1,0 +1,110 @@
+{
+	"__schema" : "4.1",
+	"__type" : "page",
+	"children" : {
+		"__type" : "snippets",
+		"items" : [
+			{
+				"__type" : "textSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "skupper-okf@skupper.io"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-02T00:00:00+00:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "skupper-okf@skupper.io"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-02T00:00:00+00:00"
+					}
+				},
+				"paragraphStyle" : {
+					"__type" : "textStyle"
+				},
+				"string" : "Skupper OKF - Phase 1 Prototype. Evaluate the snippet below to load model.json and inspect the result. The snippet falls back to model-seed.json if the generated model is not present.",
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "HdI2CF9g"
+				}
+			},
+			{
+				"__type" : "pharoSnippet",
+				"children" : {
+					"__type" : "snippets",
+					"items" : [ ]
+				},
+				"code" : "| modelPath modelJson |\nmodelPath := FileLocator home / 'repos/sk/skupper-okf/generated/skupper/model.json'.\nmodelPath exists ifFalse: [\n    modelPath := FileLocator home / 'repos/sk/skupper-okf/.scratch/skupper-okf-phase1/assets/gt-prototype/model-seed.json'].\nmodelJson := NeoJSONReader fromString: modelPath readStream contents.\nmodelJson",
+				"createEmail" : {
+					"__type" : "email",
+					"emailString" : "skupper-okf@skupper.io"
+				},
+				"createTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-02T00:00:00+00:00"
+					}
+				},
+				"editEmail" : {
+					"__type" : "email",
+					"emailString" : "skupper-okf@skupper.io"
+				},
+				"editTime" : {
+					"__type" : "time",
+					"time" : {
+						"__type" : "dateAndTime",
+						"dateAndTimeString" : "2026-12-02T00:00:00+00:00"
+					}
+				},
+				"uid" : {
+					"__type" : "uid",
+					"uidString" : "Xm5KPLQ0"
+				}
+			}
+		]
+	},
+	"createEmail" : {
+		"__type" : "email",
+		"emailString" : "skupper-okf@skupper.io"
+	},
+	"createTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-02T00:00:00+00:00"
+		}
+	},
+	"editEmail" : {
+		"__type" : "email",
+		"emailString" : "skupper-okf@skupper.io"
+	},
+	"editTime" : {
+		"__type" : "time",
+		"time" : {
+			"__type" : "dateAndTime",
+			"dateAndTimeString" : "2026-12-02T00:00:00+00:00"
+		}
+	},
+	"pageType" : {
+		"__type" : "namedPage",
+		"title" : "Skupper OKF - Intent Inspector"
+	},
+	"uid" : {
+		"__type" : "uuid",
+		"uuid" : "b1234567-89ab-cdef-0123-456789abcdef"
+	}
+}
